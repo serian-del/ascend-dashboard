@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ascend</title>
+<meta name="description" content="A marathon training dashboard styled as a game HUD: levels, XP, quests and badges on top of real training data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/ascend.css">
+<script>document.documentElement.setAttribute("data-skin","game");</script>
+</head>
+<body>
+
+<div class="wrap">
+
+  <section class="panel hero" aria-label="Level and season progress">
+    <div class="hero-top">
+      <div class="lvl" aria-label="Level"><div><b id="lvlNum" class="num">1</b><span>Level</span></div></div>
+      <div style="min-width:0;flex:1">
+        <div class="brand">Ascend</div>
+        <h1 id="lvlTitle">Rookie</h1>
+        <div class="sub" id="heroSub">Harbour City Marathon · Sat 6 Dec 2025</div>
+      </div>
+    </div>
+    <div>
+      <div class="xpbar" role="progressbar" aria-label="XP to next level" id="xpBarWrap"><i id="xpBar" style="width:0%"></i></div>
+      <div class="xpmeta"><span id="xpNow" class="num">0 XP</span><span id="xpNext" class="num">140 XP to level 2</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sDays">–</b><span>days to race</span></div>
+      <div class="stat"><b id="sKm">0</b><span>season km</span></div>
+      <div class="stat"><b id="sSessions">0</b><span>sessions done</span></div>
+      <div class="stat"><b id="sBadges">0</b><span>badges</span></div>
+    </div>
+  </section>
+
+  <div class="flag ok appbar" id="appBar" hidden></div>
+  <nav class="nav" aria-label="Dashboard pages">
+    <a href="#summary" data-v="summary">Summary</a>
+    <a href="#running" data-v="running">Running</a>
+    <a href="#gym" data-v="gym">Gym &amp; body</a>
+    <a href="#looks" data-v="looks">Habits</a>
+    <a href="#fuel" data-v="fuel">Fuel</a>
+    <a href="#mind" data-v="mind">Mind</a>
+    <a href="#log" data-v="log">Log</a>
+  </nav>
+
+  <!-- SUMMARY -->
+  <div class="view" id="view-summary">
+    <section class="panel" id="overall"></section>
+    <section class="panel" id="healthPanel">
+      <div class="head"><h2>Health today</h2><button type="button" class="chip" id="readyChip" data-log="checkin" title="Open the morning check-in">Check in</button></div>
+      <div id="readyFlag" style="margin-bottom:12px"></div>
+      <div class="trends" id="recSignals"></div>
+    </section>
+    <div class="row two">
+      <section class="panel today">
+        <div class="head"><h2>Today</h2><span class="small muted" id="todayDate"></span></div>
+        <div class="qlog" aria-label="Quick log">
+          <button type="button" data-log="checkin">Check-in</button><button type="button" data-log="weight">Weigh-in</button><button type="button" data-log="meal">Meal</button><button type="button" data-log="gym">Gym</button><button type="button" data-log="physique">Tape measure</button><button type="button" data-log="test">Time trial</button><button type="button" data-log="run">Run not on Strava</button><a class="btn mini" href="#gym" style="text-decoration:none">Photos</a>
+        </div>
+        <div id="today"></div>
+      </section>
+      <section class="panel">
+        <div class="head"><h2>At a glance</h2></div>
+        <div class="tiles six" id="tiles"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="head"><h2>Trends</h2><span class="small muted">week by week since the season started</span></div>
+      <div class="trends" id="trends"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2 id="questTitle">This week's quests</h2><span class="small muted" id="questDates"></span></div>
+      <div class="quests" id="quests"></div>
+    </section>
+    <div class="view-stack">
+      <section class="panel">
+        <div class="head"><h2>Streaks</h2></div>
+        <div class="streaks" id="streaks"></div>
+        <div class="small muted" style="margin-top:12px">Last 28 days · blue = trained, yellow = trained and checked in</div>
+        <div class="heat" id="heat" aria-label="Activity over the last 28 days"></div>
+      </section>
+      <section class="panel">
+        <div class="head"><h2>Badges</h2><span class="small muted" id="badgeCount"></span></div>
+        <div class="badges" id="badges"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- RUNNING -->
+  <div class="view" id="view-running" hidden>
+    <section class="panel" id="latestRun">
+      <div class="head"><h2>Latest run</h2><span class="chip" id="lrChip">–</span></div>
+      <div id="lrBody"><div class="empty small">No runs yet. Sync Strava from the Log page.</div></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>The road to race day</h2><span class="chip" id="phaseChip">Phase</span></div>
+      <div class="road" id="road"></div>
+    </section>
+    <section class="panel" id="runDay">
+      <div class="head"><h2>Today's run</h2><span class="chip" id="rdChip">–</span></div>
+      <div id="rdBody"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Recovery</h2><span class="chip" id="recChip">This week</span></div>
+      <div class="toggles" id="recToday"></div>
+      <div class="recgrid" id="recInfo"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Training load</h2><span class="small muted">volume, pace and strain</span></div>
+      <div class="tiles six" id="loadStats"></div>
+      <div id="loadChart" class="loadchart" style="margin-top:12px"></div>
+      <div class="rpedue" id="rpeDue"></div>
+      <p class="small muted" style="margin:10px 0 0">Strain is Strava's Relative Effort: it comes from your heart rate, weighted by time in each zone. Acute:chronic compares the last 7 days with your 4-week average: 0.8–1.3 is the safe build zone; above 1.5 is a spike that raises injury risk. Effort (RPE 1–10) × minutes gives session load from how it felt, which keeps working on runs with no heart rate.</p>
+    </section>
+    <section class="panel chart">
+      <div class="head"><h2>Weekly km</h2><span class="small muted">bars = done · outline = plan</span></div>
+      <div id="chart"></div>
+    </section>
+    <div class="row split">
+      <section class="panel chart">
+        <div class="head"><h2>Long run progression</h2><span class="small muted">longest run each week</span></div>
+        <div id="longChart"></div>
+      </section>
+      <section class="panel chart">
+        <div class="head"><h2>Pace</h2><span class="small muted">every run, last 120 days · band = easy pace</span></div>
+        <div id="paceChart"></div>
+      </section>
+    </div>
+    <div class="row split">
+      <section class="panel gauge">
+        <div class="head"><h2>Sub-3:30 meter</h2><span class="chip" id="gaugeChip">Locked</span></div>
+        <div id="gauge"></div>
+      </section>
+      <section class="panel">
+        <div class="head"><h2>Target paces</h2></div>
+        <div id="targets"></div>
+      </section>
+    </div>
+    <div class="row split">
+      <section class="panel">
+        <div class="head"><h2>Benchmarks</h2><button type="button" class="mini" data-log="test">+ Log time trial</button></div>
+        <div id="bench"></div>
+      </section>
+      <section class="panel">
+        <div class="head"><h2>Coming up</h2></div>
+        <div id="milestones"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="head"><h2>All runs</h2><span class="small muted" id="runCount"></span></div>
+      <div class="tablewrap" id="runTable"></div>
+    </section>
+  </div>
+
+  <!-- GYM & BODY -->
+  <div class="view" id="view-gym" hidden>
+    <section class="panel rate" id="rate-gym"></section>
+    <section class="panel chart">
+      <div class="head"><h2>Weight vs target</h2><span style="display:flex;gap:8px;align-items:center"><span class="chip" id="bwChip">No data</span><button type="button" class="mini primary" data-log="weight">+ Weigh-in</button></span></div>
+      <div class="guard" id="fuelGuard"></div>
+      <div id="bw"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Gym</h2><span style="display:flex;gap:8px;align-items:center"><span class="small muted" id="gymSub"></span><button type="button" class="mini primary" data-log="gym">+ Log session</button></span></div>
+      <div class="tiles six" id="gymStats"></div>
+    </section>
+    <div class="row split">
+      <section class="panel">
+        <div class="head"><h2>Your split</h2><span class="small muted">sessions logged this season</span></div>
+        <div id="gymSplit"></div>
+      </section>
+      <section class="panel">
+        <div class="head"><h2>Recent sessions</h2></div>
+        <div class="tablewrap" id="gymTable"></div>
+      </section>
+    </div>
+    <section class="panel chart">
+      <div class="head"><h2>Sessions per week</h2><span class="small muted">bars = done · outline = plan</span></div>
+      <div id="gymWeekChart"></div>
+    </section>
+    <section class="panel" id="photoPanel">
+      <div class="head"><h2>Body photos</h2><span class="chip" id="photoChip">This week</span></div>
+      <p class="small muted" style="margin:0 0 10px" id="photoIntro">Once a week, same spot, same light, morning before food. Front, side and back, relaxed, arms by your sides. Stored privately on this dashboard.</p>
+      <div class="pslots" id="photoSlots"></div>
+      <input type="file" accept="image/jpeg,image/png,image/webp,image/*" id="photoFile" hidden>
+      <div class="status muted small" id="photoMsg" style="margin-top:6px"></div>
+      <h3 class="sub3" style="margin-top:18px">Compare</h3>
+      <div class="pcmp-ctl">
+        <label>Before<select id="cmpA"></select></label>
+        <label>After<select id="cmpB"></select></label>
+        <div class="tabs" id="cmpPose" style="margin:0"></div>
+      </div>
+      <div class="pcmp" id="cmpView"></div>
+      <h3 class="sub3" style="margin-top:18px">Timeline</h3>
+      <div class="ptl" id="photoTimeline"></div>
+      <div id="measureBox">
+        <h3 class="sub3" style="margin-top:18px">Tape measurements <span class="chip" id="pcChip" style="margin-left:6px">Optional</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Optional, once a month with that week's photos. Leave any blank. +50 XP the first time each month.</p>
+        <form class="mform" id="mForm">
+          <label>Waist (cm)<input type="number" name="waist" step="0.5" min="40" max="200" placeholder="at navel"></label>
+          <label>Chest (cm)<input type="number" name="chest" step="0.5" min="50" max="200" placeholder="nipple line"></label>
+          <label>Arm (cm)<input type="number" name="arm" step="0.5" min="15" max="70" placeholder="flexed, right"></label>
+          <button class="primary" type="submit">Save</button>
+        </form>
+        <div id="pc"></div>
+      </div>
+    </section>
+    <section class="panel chart">
+      <div class="head"><h2>Lift progress</h2><label class="small muted" style="display:flex;gap:8px;align-items:center">Exercise <select id="liftSel" style="width:auto"></select></label></div>
+      <div id="liftChart"></div>
+      <div class="tablewrap" id="liftTable" style="margin-top:12px"></div>
+    </section>
+  </div>
+
+  <!-- FUEL -->
+  <div class="view" id="view-fuel" hidden>
+    <section class="panel">
+      <div class="head"><h2>Fuel · today</h2><span class="chip" id="fuelChip">–</span></div>
+      <div class="fbars" id="fuelBars"></div>
+      <div class="mslots" id="fuelSlots" aria-label="Meals logged today"></div>
+      <h3 class="sub3">One-tap log</h3>
+      <div class="qlog presets" id="fuelPresets" style="margin:0"></div>
+      <div class="meals" id="fuelToday"></div>
+    </section>
+    <section class="panel chart">
+      <div class="head"><h2>Last 14 days</h2><span class="small muted">bars = calories logged · outline = target</span></div>
+      <div class="tiles six" id="fuelStats"></div>
+      <div id="fuelChart" style="margin-top:12px"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Your targets</h2><span class="chip" id="fuelPhase">Fat loss</span></div>
+      <div id="fuelTargets"></div>
+    </section>
+    <div class="row split">
+      <section class="panel">
+        <div class="head"><h2>Budget meals</h2><span class="small muted">numbers are estimates</span></div>
+        <div id="fuelMeals"></div>
+      </section>
+      <section class="panel shop">
+        <div class="head"><h2>Weekly shop</h2><span class="chip" id="shopChip">This week</span></div>
+        <div id="fuelShop"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- HABITS -->
+  <div class="view" id="view-looks" hidden>
+    <section class="panel looks" aria-label="Habits">
+      <div class="head"><h2>Daily habits</h2><span class="small muted" id="lookSub"></span></div>
+      <div class="row two">
+        <div style="min-width:0">
+          <h3 class="sub3">Today</h3>
+          <div class="toggles" id="lookToday"></div>
+          <h3 class="sub3">This week</h3>
+          <div class="toggles" id="lookWeek"></div>
+        </div>
+        <div style="min-width:0">
+          <div id="lookStats"></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel chart">
+      <div class="head"><h2>Habits by week</h2><span class="small muted">% of daily habits ticked</span></div>
+      <div id="lookWeekChart"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Posture routine</h2><span class="chip" id="postureChip">Today</span></div>
+      <div id="posture"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2 id="calTitle">Month</h2><span class="monthnav"><button type="button" id="calPrev" aria-label="Previous month">‹</button><button type="button" id="calNext" aria-label="Next month">›</button></span></div>
+      <div class="row split">
+        <div style="min-width:0"><div id="lookCal"></div><div class="small muted" style="margin-top:8px" id="calNote"></div></div>
+        <div style="min-width:0" id="lookMonth"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LOG -->
+  <!-- MIND -->
+  <div class="view" id="view-mind" hidden>
+    <section class="panel">
+      <div class="head"><h2>Mind · become someone who can talk about anything</h2><span class="small muted" id="mindSub"></span></div>
+      <div class="tiles six" id="mindStats"></div>
+      <h3 class="sub3" style="margin-top:14px">One thing I learned today</h3>
+      <form class="learnbox" id="learnForm" autocomplete="off"><input name="text" maxlength="280" placeholder="e.g. Compound interest doubles money in about 72 ÷ rate years" required><button class="primary" type="submit">Save · +5 XP</button></form>
+      <div class="qlog" style="margin-top:12px" aria-label="Log learning"><button type="button" data-log="study">Study session</button><button type="button" data-log="finished">Finished a book / course</button><button type="button" data-log="reflection">Weekly reflection</button></div>
+      <div class="status small muted" id="notionStatus" style="margin-top:8px">Pulls Done lessons, finished books, weekly reflections and your Spanish word count from Notion. Nothing is counted twice.</div>
+      <div class="qlog" style="margin:4px 0 0" aria-label="Notes in Notion"><button type="button" class="mini primary" id="notionSync">⟳ Sync from Notion</button></div>
+    </section>
+    <section class="panel" id="uniPanel">
+      <div class="head"><h2>Uni · revision</h2><span class="chip" id="uniChip">Today</span></div>
+      <div class="tiles six" id="uniStats"></div>
+      <div class="learnbox" style="margin-top:12px;align-items:center"><input id="uniModule" list="uniMods" maxlength="60" placeholder="Module (optional), e.g. Statistics" autocomplete="off"><datalist id="uniMods"></datalist><button type="button" class="primary" id="uniStart">▶ Start revision timer</button></div>
+      <form class="learnbox" id="uniForm" autocomplete="off" style="margin-top:8px"><input name="minutes" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="Forgot the timer? Minutes" required style="max-width:220px"><button type="submit" class="mini">+ Log uni time</button></form>
+      <div class="small muted" style="margin-top:6px">Straight timer: tap ☕ Break on the timer bar to pause, tap again to carry on; break time isn't counted. Half XP: 1 XP per 2 min, max 60 XP a day. Separate from your Mind subjects.</div>
+      <div id="uniByMod" style="margin-top:10px"></div>
+    </section>
+    <section class="panel" id="readingPanel">
+      <div class="head"><h2>Reading</h2><span style="display:flex;gap:8px;align-items:center"><span class="chip" id="readChip">Today</span><button type="button" class="mini primary" data-log="reading">+ Log reading</button></span></div>
+      <div class="tiles six" id="readStats"></div>
+      <h3 class="sub3" style="margin-top:14px">Currently reading</h3>
+      <div class="subj" id="readNow"></div>
+      <div class="row split" style="margin-top:14px">
+        <div><h3 class="sub3">Up next</h3><div id="readQueue"></div></div>
+        <div><h3 class="sub3">Finished &amp; takeaways</h3><div id="finishedList"></div></div>
+      </div>
+      <div class="small muted" id="readSync" style="margin-top:10px"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Today's lessons</h2><span class="small muted" id="lessonSub">from your Q1 curriculum</span></div>
+      <div class="subj" id="lessons"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Focus subjects</h2><span class="small muted">2–3 at a time · tap ★ to change</span></div>
+      <div class="subj" id="focusSubj"></div>
+    </section>
+    <section class="panel chart">
+      <div class="head"><h2>Learning minutes per week</h2><span class="chip" id="mindChip">This week</span></div>
+      <div id="mindChart"></div>
+    </section>
+    <section class="panel">
+      <details id="exploreWrap"><summary class="small muted" style="cursor:pointer">Other subjects (hidden · paused or not in focus) ▸</summary>
+      <div class="explore" id="exploreSubj" style="margin-top:10px"></div></details>
+    </section>
+    <section class="panel"><div class="head"><h2>Learning journal</h2></div><div class="journal" id="journal"></div></section>
+  </div>
+
+  <dialog id="runSheet" aria-labelledby="runTitle"><div class="sh"><h2 id="runTitle" style="margin:0;font-size:16px">Run</h2><button type="button" id="runClose" aria-label="Close">✕</button></div><div class="sb" id="runBody"></div></dialog>
+  <dialog id="infoSheet" aria-labelledby="infoTitle"><div class="sh"><h2 id="infoTitle" style="margin:0;font-size:16px">Details</h2><button type="button" id="infoClose" aria-label="Close">✕</button></div><div class="sb" id="infoBody"></div></dialog>
+  <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sh"><h2 id="sheetTitle" style="margin:0;font-size:16px">Log</h2><button type="button" id="sheetClose" aria-label="Close">✕</button></div><div class="sb" id="sheetBody"></div></dialog>
+  <div class="view" id="view-log" hidden>
+    <div class="row two">
+      <section class="panel">
+        <div class="head"><h2>Log it, earn it</h2><span class="status muted" id="dbStatus">Connecting…</span></div>
+        <div id="logHome"><div id="logBox">
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" data-t="checkin" aria-selected="true">Check-in</button>
+          <button role="tab" data-t="gym" aria-selected="false">Gym</button>
+          <button role="tab" data-t="meal" aria-selected="false">Meal</button>
+          <button role="tab" data-t="run" aria-selected="false">Run (not on Strava)</button>
+          <button role="tab" data-t="test" aria-selected="false">Time trial / race</button>
+          <button role="tab" data-t="weight" aria-selected="false">Weigh-in</button>
+          <button role="tab" data-t="study" aria-selected="false">Study</button>
+        </div>
+        <form class="log" id="logForm" autocomplete="off"></form>
+        <div class="status muted" id="formMsg" style="margin-top:8px"></div>
+        </div></div>
+      </section>
+      <section class="panel">
+        <div class="head"><h2>Strava</h2><span class="status muted" id="stravaStatus">Not synced in this view</span></div>
+        <p class="small muted" style="margin:0 0 12px">Runs come straight from your Strava account. Nothing is typed in by hand.</p>
+        <button class="primary" id="syncBtn" type="button">Sync Strava runs</button>
+        <div class="head" style="margin-top:18px"><h2>Recent</h2><span class="small muted">Logged something by mistake? Tap Delete.</span></div>
+        <div class="feed" id="feed"></div>
+      </section>
+    </div>
+    <section class="panel rules">
+      <details>
+        <summary>How XP, levels and badges work</summary>
+        <table>
+          <tr><td>Run</td><td class="num">20 XP + 10 XP per km</td></tr>
+          <tr><td>Long run (15 km or more)</td><td class="num">+50 XP</td></tr>
+          <tr><td>Gym session</td><td class="num">60 XP</td></tr>
+          <tr><td>Daily check-in</td><td class="num">15 XP (pain reported still earns it: honesty is the point)</td></tr>
+          
+          <tr><td>Time trial / race</td><td class="num">150 XP</td></tr>
+          <tr><td>Morning weigh-in</td><td class="num">5 XP (up to 3 a week)</td></tr>
+          <tr><td>Tape measurements (optional, in the Gym &amp; body photo panel)</td><td class="num">50 XP (once a month)</td></tr>
+          <tr><td>Daily habit you're still building (posture, water). Food habits and meal logging earn no XP. A habit ticked 30 days in a row retires automatically.</td><td class="num">3 XP each</td></tr>
+          <tr><td>Haircut</td><td class="num">20 XP</td></tr>
+          <tr><td>Study session (any subject)</td><td class="num">1 XP per minute, max 40 per entry</td></tr>
+          <tr><td>All of a subject's lessons for a week done</td><td class="num">+25 XP bonus</td></tr>
+          <tr><td>Week-12 test lesson</td><td class="num">100 XP (instead of minutes XP)</td></tr>
+          <tr><td>Reading (daily goal 20 min or 10 pages)</td><td class="num">1 XP per minute, or 2 XP per page if no minutes (max 40)</td></tr>
+          <tr><td>One thing I learned</td><td class="num">5 XP (first each day)</td></tr>
+          <tr><td>Finished a book / course / podcast series</td><td class="num">50 XP</td></tr>
+          <tr><td>Weekly reflection</td><td class="num">20 XP (once a week)</td></tr>
+          <tr><td>Post-run stretch</td><td class="num">5 XP</td></tr>
+          <tr><td>Rest-day foam roll + mobility</td><td class="num">10 XP</td></tr>
+        <tr><td>Weekly body photos (front, side, back)</td><td class="num">10 XP a week</td></tr>
+          <tr><td>Full week (all planned runs + gym sessions)</td><td class="num">+100 XP bonus</td></tr>
+        </table>
+        <p>Activity from Tue 28 Jan 2025 earns XP. 28 Jan to 2 Feb is Week 0, a head start with the same weekly split; plan week 1 starts Mon 3 Feb. Earlier Strava runs count as pre-season. Level L needs 70 × L × (L − 1) XP, so level 25 sits at about the total a fully consistent season earns. Rest days never cost XP or break the full-week streak. Extra junk miles are worth less than you think: a 100 XP full-week bonus beats squeezing in an unplanned 10 km.</p>
+        <p>The sub-3:30 meter uses your latest time trial or race from this season (Riegel formula, exponent 1.06). Your 2024 PBs are shown faded and never count as current fitness.</p>
+      </details>
+    </section>
+  </div>
+</div>
+<div class="timerbar" id="timerBar" hidden role="timer" aria-live="off"><span class="tl" id="timerLabel">Timer</span><b class="num" id="timerTime">0:00</b><button type="button" class="mini" id="timerPause">Pause</button><button type="button" class="mini primary" id="timerStop">Stop · log</button><button type="button" class="mini" id="timerDrop" aria-label="Discard timer" title="Discard">✕</button></div>
+<div class="toast" id="toast" hidden role="status"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>Undo</button></div>
+
+<!-- Demo only: a fixed clock, a made-up athlete and an in-memory stand-in for the host platform. -->
+<script src="demo/data.js"></script>
+<script src="demo/platform.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
