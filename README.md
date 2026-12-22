@@ -1,6 +1,8 @@
 # Ascend
 
-A marathon training dashboard that plays like a game. Runs, gym sessions, sleep, food and study earn XP, levels and badges, while the panels underneath do the real work: training load, race prediction, readiness and trends.
+A personal dashboard that turns self-improvement into a game. Running, gym, recovery, habits and learning all feed one system of XP, levels, quests and badges. Underneath, it does the real work: daily readiness, training load, lift progress, nutrition targets, and study and reading progress.
+
+Food is tracked but never earns XP, on purpose.
 
 ![Summary tab: level, XP and today's readiness](docs/summary.png)
 
@@ -16,7 +18,7 @@ cd ascend-dashboard
 npm start        # then open http://localhost:8080
 ```
 
-There is no build step, so opening `index.html` directly works too. Log a meal or rate a run and the XP, quests and charts update. Changes last until you reload.
+There is no build step, so opening `index.html` directly works too. Log a study session or a workout and the XP, quests and charts update. Changes last until you reload.
 
 ## What it does
 

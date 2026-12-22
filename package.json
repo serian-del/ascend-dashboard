@@ -2,7 +2,7 @@
   "name": "ascend-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "A marathon training dashboard styled as a game HUD.",
+  "description": "A personal dashboard that turns self-improvement into a game.",
   "scripts": {
     "start": "npx --yes http-server . -p 8080 -c-1",
     "test": "node scripts/check.mjs",
