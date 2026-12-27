@@ -4,7 +4,7 @@ A personal dashboard that turns self-improvement into a game. Running, gym, reco
 
 Food is tracked but never earns XP, on purpose.
 
-![Summary tab: level, XP and today's readiness](docs/summary.png)
+![Summary tab: the season drawn as a mountain ridge, with level, XP and today's plan](docs/summary.png)
 
 Everything in this repo is a demo. The athlete is fictional, the data is generated, and the date is fixed so it always looks the same.
 
@@ -50,7 +50,7 @@ The app is plain HTML, CSS and JavaScript with no framework and no runtime depen
 
 ```
 index.html          page structure
-css/ascend.css      styles and the game theme
+css/ascend.css      styles: structure first, then the look
 js/app.js           data model, XP rules, rendering, logging, sync
 demo/data.js        seeded generator for the fictional athlete
 demo/platform.js    in-memory stand-in for the host platform

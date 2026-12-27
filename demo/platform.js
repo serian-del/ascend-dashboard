@@ -29,10 +29,11 @@ const docRef = (c, id) => ({
   async delete() { col(c).delete(id); changed(c); },
   onSnapshot: cb => listen(c, () => { const has = col(c).has(id); cb({id, exists: has, data: () => has ? copy(col(c).get(id)) : undefined}); }),
 });
+const ops = {"==": (a, b) => a === b, ">=": (a, b) => a >= b, "<": (a, b) => a < b};
 const query = (c, filters, max) => ({
-  where: (field, op, value) => { if (op !== "==") throw new Error(`demo database: unsupported operator ${op}`); return query(c, [...filters, [field, value]], max); },
+  where: (field, op, value) => { if (!ops[op]) throw new Error(`demo database: unsupported operator ${op}`); return query(c, [...filters, [field, op, value]], max); },
   limit: n => query(c, filters, n),
-  onSnapshot: cb => listen(c, () => cb({docs: [...col(c)].filter(([, d]) => filters.every(([f, v]) => d[f] === v)).slice(0, max).map(([id, d]) => ({id, data: () => copy(d)}))})),
+  onSnapshot: cb => listen(c, () => cb({docs: [...col(c)].filter(([, d]) => filters.every(([f, op, v]) => ops[op](d[f], v))).slice(0, max).map(([id, d]) => ({id, data: () => copy(d)}))})),
 });
 const db = {
   collection: c => ({...query(c, [], Infinity), doc: id => docRef(c, id), async add(data) { const ref = docRef(c, `demo-${nextId++}`); await ref.set(data); return ref; }}),

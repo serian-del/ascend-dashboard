@@ -6,37 +6,16 @@
 <title>Ascend</title>
 <meta name="description" content="A personal dashboard that turns self-improvement into a game: running, gym, habits, nutrition and learning in one place, with XP, levels, quests and badges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="css/ascend.css">
-<script>document.documentElement.setAttribute("data-skin","game");</script>
+<meta name="theme-color" content="#0c0c0d">
 </head>
 <body>
 
 <div class="wrap">
 
-  <section class="panel hero" aria-label="Level and season progress">
-    <div class="hero-top">
-      <div class="lvl" aria-label="Level"><div><b id="lvlNum" class="num">1</b><span>Level</span></div></div>
-      <div style="min-width:0;flex:1">
-        <div class="brand">Ascend</div>
-        <h1 id="lvlTitle">Rookie</h1>
-        <div class="sub" id="heroSub">Harbour City Marathon · Sat 6 Dec 2025</div>
-      </div>
-    </div>
-    <div>
-      <div class="xpbar" role="progressbar" aria-label="XP to next level" id="xpBarWrap"><i id="xpBar" style="width:0%"></i></div>
-      <div class="xpmeta"><span id="xpNow" class="num">0 XP</span><span id="xpNext" class="num">140 XP to level 2</span></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="sDays">–</b><span>days to race</span></div>
-      <div class="stat"><b id="sKm">0</b><span>season km</span></div>
-      <div class="stat"><b id="sSessions">0</b><span>sessions done</span></div>
-      <div class="stat"><b id="sBadges">0</b><span>badges</span></div>
-    </div>
-  </section>
-
-  <div class="flag ok appbar" id="appBar" hidden></div>
   <nav class="nav" aria-label="Dashboard pages">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20 L12 5 L22 20"/><circle cx="12" cy="5" r="2.4"/></svg>Ascend</span>
     <a href="#summary" data-v="summary">Summary</a>
     <a href="#running" data-v="running">Running</a>
     <a href="#gym" data-v="gym">Gym &amp; body</a>
@@ -45,15 +24,31 @@
     <a href="#mind" data-v="mind">Mind</a>
     <a href="#log" data-v="log">Log</a>
   </nav>
+  <div class="flag ok appbar" id="appBar" hidden></div>
+  <header class="hero" id="hero" aria-label="Level and season progress">
+    <div class="hero-top">
+      <div class="who">
+        <h1 id="lvlTitle">Rookie</h1>
+        <h1 id="pageTitle" hidden></h1>
+        <div class="sub" id="heroSub">Harbour City Marathon · Sat 6 Dec 2025</div>
+      </div>
+      <div class="xp">
+        <div class="lvl" aria-label="Level"><span>Level</span> <b id="lvlNum" class="num">1</b></div>
+        <div class="xpbar" role="progressbar" aria-label="XP to next level" id="xpBarWrap"><i id="xpBar" style="width:0%"></i></div>
+        <div class="xpmeta"><span id="xpNow" class="num">0 XP</span><span id="xpNext" class="num">140 XP to level 2</span></div>
+      </div>
+    </div>
+    <div class="ridge" id="ridge"></div>
+    <div class="stats" id="heroStats">
+      <div class="stat"><b id="sDays">–</b><span id="sDaysL">days to race</span></div>
+      <div class="stat"><b id="sKm">0</b><span>season km</span></div>
+      <div class="stat"><b id="sSessions">0</b><span>sessions done</span></div>
+      <div class="stat"><b id="sBadges">0</b><span>badges</span></div>
+    </div>
+  </header>
 
   <!-- SUMMARY -->
   <div class="view" id="view-summary">
-    <section class="panel" id="overall"></section>
-    <section class="panel" id="healthPanel">
-      <div class="head"><h2>Health today</h2><button type="button" class="chip" id="readyChip" data-log="checkin" title="Open the morning check-in">Check in</button></div>
-      <div id="readyFlag" style="margin-bottom:12px"></div>
-      <div class="trends" id="recSignals"></div>
-    </section>
     <div class="row two">
       <section class="panel today">
         <div class="head"><h2>Today</h2><span class="small muted" id="todayDate"></span></div>
@@ -62,11 +57,19 @@
         </div>
         <div id="today"></div>
       </section>
-      <section class="panel">
-        <div class="head"><h2>At a glance</h2></div>
-        <div class="tiles six" id="tiles"></div>
-      </section>
+      <div class="side">
+        <section class="panel" id="overall"></section>
+        <section class="panel">
+          <div class="head"><h2>At a glance</h2></div>
+          <div class="tiles six" id="tiles"></div>
+        </section>
+      </div>
     </div>
+    <section class="panel" id="healthPanel">
+      <div class="head"><h2>Health today</h2><button type="button" class="chip" id="readyChip" data-log="checkin" title="Open the morning check-in">Check in</button></div>
+      <div id="readyFlag" style="margin-bottom:12px"></div>
+      <div class="trends" id="recSignals"></div>
+    </section>
     <section class="panel">
       <div class="head"><h2>Trends</h2><span class="small muted">week by week since the season started</span></div>
       <div class="trends" id="trends"></div>
@@ -79,7 +82,7 @@
       <section class="panel">
         <div class="head"><h2>Streaks</h2></div>
         <div class="streaks" id="streaks"></div>
-        <div class="small muted" style="margin-top:12px">Last 28 days · blue = trained, yellow = trained and checked in</div>
+        <div class="small muted" style="margin-top:12px">Last 28 days · grey = trained, platinum = trained and checked in</div>
         <div class="heat" id="heat" aria-label="Activity over the last 28 days"></div>
       </section>
       <section class="panel">
@@ -96,7 +99,7 @@
       <div id="lrBody"><div class="empty small">No runs yet. Sync Strava from the Log page.</div></div>
     </section>
     <section class="panel">
-      <div class="head"><h2>The road to race day</h2><span class="chip" id="phaseChip">Phase</span></div>
+      <div class="head"><h2 id="roadTitle">The road to race day</h2><span class="chip" id="phaseChip">Phase</span></div>
       <div class="road" id="road"></div>
     </section>
     <section class="panel" id="runDay">
@@ -289,14 +292,14 @@
       <form class="learnbox" id="learnForm" autocomplete="off"><input name="text" maxlength="280" placeholder="e.g. Compound interest doubles money in about 72 ÷ rate years" required><button class="primary" type="submit">Save · +5 XP</button></form>
       <div class="qlog" style="margin-top:12px" aria-label="Log learning"><button type="button" data-log="study">Study session</button><button type="button" data-log="finished">Finished a book / course</button><button type="button" data-log="reflection">Weekly reflection</button></div>
       <div class="status small muted" id="notionStatus" style="margin-top:8px">Pulls Done lessons, finished books, weekly reflections and your Spanish word count from Notion. Nothing is counted twice.</div>
-      <div class="qlog" style="margin:4px 0 0" aria-label="Notes in Notion"><button type="button" class="mini primary" id="notionSync">⟳ Sync from Notion</button></div>
+      <div class="qlog" style="margin:4px 0 0" aria-label="Notes in Notion"><button type="button" class="mini primary" id="notionSync">Sync from Notion</button></div>
     </section>
     <section class="panel" id="uniPanel">
       <div class="head"><h2>Uni · revision</h2><span class="chip" id="uniChip">Today</span></div>
       <div class="tiles six" id="uniStats"></div>
-      <div class="learnbox" style="margin-top:12px;align-items:center"><input id="uniModule" list="uniMods" maxlength="60" placeholder="Module (optional), e.g. Statistics" autocomplete="off"><datalist id="uniMods"></datalist><button type="button" class="primary" id="uniStart">▶ Start revision timer</button></div>
+      <div class="learnbox" style="margin-top:12px;align-items:center"><input id="uniModule" list="uniMods" maxlength="60" placeholder="Module (optional), e.g. Statistics" autocomplete="off"><datalist id="uniMods"></datalist><button type="button" class="primary" id="uniStart">Start revision timer</button></div>
       <form class="learnbox" id="uniForm" autocomplete="off" style="margin-top:8px"><input name="minutes" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="Forgot the timer? Minutes" required style="max-width:220px"><button type="submit" class="mini">+ Log uni time</button></form>
-      <div class="small muted" style="margin-top:6px">Straight timer: tap ☕ Break on the timer bar to pause, tap again to carry on; break time isn't counted. Half XP: 1 XP per 2 min, max 60 XP a day. Separate from your Mind subjects.</div>
+      <div class="small muted" style="margin-top:6px">Straight timer: tap Break on the timer bar to pause, tap again to carry on; break time isn't counted. Half XP: 1 XP per 2 min, max 60 XP a day. Separate from your Mind subjects.</div>
       <div id="uniByMod" style="margin-top:10px"></div>
     </section>
     <section class="panel" id="readingPanel">
@@ -384,7 +387,7 @@
         <tr><td>Weekly body photos (front, side, back)</td><td class="num">10 XP a week</td></tr>
           <tr><td>Full week (all planned runs + gym sessions)</td><td class="num">+100 XP bonus</td></tr>
         </table>
-        <p>Activity from Tue 28 Jan 2025 earns XP. 28 Jan to 2 Feb is Week 0, a head start with the same weekly split; plan week 1 starts Mon 3 Feb. Earlier Strava runs count as pre-season. Level L needs 70 × L × (L − 1) XP, so level 25 sits at about the total a fully consistent season earns. Rest days never cost XP or break the full-week streak. Extra junk miles are worth less than you think: a 100 XP full-week bonus beats squeezing in an unplanned 10 km.</p>
+        <p>Activity from Tue 28 Jan 2025 earns XP. 28 Jan to 2 Feb is Week 0, a head start with the same weekly split; plan week 1 starts Mon 3 Feb. Earlier Strava runs count as pre-season. Level L needs 70 × L × (L − 1) XP, so level 25 sits at about the total a fully consistent season earns, and the levels carry on after it. Rest days never cost XP or break the full-week streak. Extra junk miles are worth less than you think: a 100 XP full-week bonus beats squeezing in an unplanned 10 km.</p>
         <p>The sub-3:30 meter uses your latest time trial or race from this season (Riegel formula, exponent 1.06). Your 2024 PBs are shown faded and never count as current fitness.</p>
       </details>
     </section>
