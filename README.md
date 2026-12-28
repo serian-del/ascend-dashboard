@@ -61,6 +61,10 @@ scripts/check.mjs   browser check and screenshots
 - **The host is swappable.** The original runs as a private [Claude artifact](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them), which supplies a database, file storage and Strava and Notion connectors through `window.claude`. `demo/platform.js` implements the same small interface in memory, so the app code is the same in both places.
 - **Published formulas.** Race prediction uses Riegel's formula, VDOT uses Daniels and Gilbert's equations, one-rep max uses Epley, and load uses the acute-to-chronic ratio.
 
+## How it was built
+
+I decided what Ascend should track, used it for my own training and kept changing what didn't work. AI (Claude) wrote most of the code.
+
 ## Checks
 
 ```sh
